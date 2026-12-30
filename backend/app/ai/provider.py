@@ -5,6 +5,7 @@ Supports OpenAI API, Gemini API, and deterministic Mock Provider fallback.
 
 from abc import ABC, abstractmethod
 from typing import Dict, Any, List
+import json
 import os
 from backend.app.core.config import settings
 
