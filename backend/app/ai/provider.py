@@ -69,7 +69,8 @@ class OpenAIProvider(BaseLLMProvider):
             headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
             prompt_content = f"{system_context}\n\nContext Documents:\n{json.dumps(retrieved_docs)}\n\nUser Question: {question}\n\nLanguage: {language}"
             payload = {
-                "model": "gpt-3.5-turbo",
+                "model": "gpt-6-luna",
+                "reasoning_effort": "none",
                 "messages": [
                     {"role": "system", "content": "You are DrishtiX Copilot, a helpful AI decision assistant for rural micro-entrepreneurs in India."},
                     {"role": "user", "content": prompt_content}
@@ -97,7 +98,7 @@ class GeminiProvider(BaseLLMProvider):
         try:
             import httpx
             headers = {"Content-Type": "application/json"}
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={self.api_key}"
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key={self.api_key}"
             prompt_content = f"You are DrishtiX Copilot, a rural entrepreneurship advisor.\n{system_context}\nRetrieved Docs: {retrieved_docs}\n\nQuestion: {question}\nRespond in language: {language}"
             payload = {"contents": [{"parts": [{"text": prompt_content}]}]}
             resp = httpx.post(url, json=payload, headers=headers, timeout=10.0)
